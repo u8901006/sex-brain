@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sex Brain · 性學文獻日報 · 2026年12月11日</title>
+<meta name="description" content="2026年12月11日 性學、性諮商、性神經科學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #fdf4f0; --surface: #fffaf6; --line: #e8cfc4; --text: #2d1f1a; --muted: #8a6055; --accent: #c44d3f; --accent-soft: #f5d5cf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff5f0 0, var(--bg) 55%, #f0d8cf 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(196,77,63,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(196,77,63,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(80,30,20,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(80,30,20,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(80,30,20,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff5f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(138,96,85,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff5f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(196,77,63,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #e07060); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .links-banner { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; animation: fadeUp 0.5s ease 0.4s both; }
+  .banner-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(80,30,20,0.04); }
+  .banner-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(80,30,20,0.08); }
+  .banner-icon { font-size: 28px; flex-shrink: 0; }
+  .banner-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .banner-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Sex Brain · 性學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月11日</span>
+        <span class="badge badge-count">📊 40 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本頁由系統自動 fallback 產生。原因：NVIDIA API 失敗、被限流、內容過濾，或回傳非合法 JSON。今日共整理 40 篇近 7 天尚未收錄的文獻，內容以 PubMed 原始標題與摘要為主。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div><div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#1</span>
+    <span class="emoji-icon">⏱️</span>
+    <span class="utility-mid">中實用性</span>
+  </div>
+  <h3>Attachment Insecurity and Emotion Regulation Difficulties in Lifelong Premature Ejaculation: A Multicenter Case-Control Study.</h3>
+  <p class="journal-source">Journal of sex & marital therapy · Attachment Insecurity and Emotion Regulation Difficulties in Lifelong Premature Ejaculation: A Multicenter Case-Control Study.</p>
+  <p>Premature ejaculation is a common male sexual dysfunction, yet its psychological correlates remain insufficiently und...</p>
+  <div class="pico-grid">
+  <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">請見原文摘要</span></div>
+</div>
+  <div class="card-footer">
+    <span class="tag">早洩</span><span class="tag">伴侶治療</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43164371/" target="_blank">閱讀原文 →</a>
+  </div>
+</div>
+<div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#2</span>
+    <span class="emoji-icon">💞</span>
+    <span class="utility-mid">中實用性</span>
+  </div>
+  <h3>Relationship Quality, Predictors, and Outcomes in Teenage Minors' Age-Gap Relationships: An Exploratory Study.</h3>
+  <p class="journal-source">Archives of sexual behavior · Relationship Quality, Predictors, and Outcomes in Teenage Minors' Age-Gap Relationships: An Exploratory Study.</p>
+  <p>Despite the ubiquity of age of consent laws and the importance of understanding age-related vulnerabilities for sexua...</p>
+  <div class="pico-grid">
+  <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">請見原文摘要</span></div>
+</div>
+  <div class="card-footer">
+    <span class="tag">伴侶治療</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43161510/" target="_blank">閱讀原文 →</a>
+  </div>
+</div>
+<div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#3</span>
+    <span class="emoji-icon">🏳️‍🌈</span>
+    <span class="utility-mid">中實用性</span>
+  </div>
+  <h3>Disparities in Self-Reported Delinquency at the Intersection of Sex and Sexuality.</h3>
+  <p class="journal-source">Archives of sexual behavior · Disparities in Self-Reported Delinquency at the Intersection of Sex and Sexuality.</p>
+  <p>Research shows sexual minorities are at risk for numerous disparities, including greater risk of contact with the jus...</p>
+  <div class="pico-grid">
+  <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">請見原文摘要</span></div>
+</div>
+  <div class="card-footer">
+    <span class="tag">LGBTQ+</span><span class="tag">性少數健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43161509/" target="_blank">閱讀原文 →</a>
+  </div>
+</div>
+<div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#4</span>
+    <span class="emoji-icon">🌍</span>
+    <span class="utility-mid">中實用性</span>
+  </div>
+  <h3>A Predictive Model of Sexting Practices Among Adolescents from Spanish-Speaking Countries.</h3>
+  <p class="journal-source">Archives of sexual behavior · A Predictive Model of Sexting Practices Among Adolescents from Spanish-Speaking Countries.</p>
+  <p>Sexting has emerged as a prevalent digital sexual practice among adolescents, with research highlighting both develop...</p>
+  <div class="pico-grid">
+  <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">請見原文摘要</span></div>
+</div>
+  <div class="card-footer">
+    <span class="tag">色情內容</span><span class="tag">身心醫學</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43155269/" target="_blank">閱讀原文 →</a>
+  </div>
+</div>
+<div class="news-card featured">
+  <div class="card-header">
+    <span class="rank-badge">#5</span>
+    <span class="emoji-icon">🧠</span>
+    <span class="utility-mid">中實用性</span>
+  </div>
+  <h3>Corrigendum to "Echoes of conflict and displacement in maternal health: Life-course violence, timing, and maternal stress after childbirth at the northern Thailand-Myanmar border" [Psychoneuroendocrinology 171 (2025) 107189].</h3>
+  <p class="journal-source">Psychoneuroendocrinology · Corrigendum to "Echoes of conflict and displacement in maternal health: Life-course violence, timing, and maternal stress after childbirth at the northern Thailand-Myanmar border" [Psychoneuroendocrinology 171 (2025) 107189].</p>
+  <p>本篇文獻提供最新研究更新，建議直接閱讀原文摘要與全文以掌握研究設計與臨床意義。</p>
+  <div class="pico-grid">
+  <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">請見原文摘要</span></div>
+  <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">請見原文摘要</span></div>
+</div>
+  <div class="card-footer">
+    <span class="tag">性神經科學</span><span class="tag">神經內分泌</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43153959/" target="_blank">閱讀原文 →</a>
+  </div>
+</div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div><div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Lactocrine programming: Does breastmilk cortisol shape infant temperament, development, and behavior?</h3>
+  <p class="journal-source">Hormones and behavior</p>
+  <p>INTRODUCTION: Lactocrine Programming theory refers to the process by which non-nutrient milk bioactive factors affect...</p>
+  <div class="card-footer">
+    <span class="tag">性神經科學</span><span class="tag">神經內分泌</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43153904/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Gender and Ideological Differences in Lifetime Sexual Partners in Spain: Evidence from a Nationally Representative Probability Sample.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Men consistently report more lifetime sexual partners than women across national surveys, yet the size and interpreta...</p>
+  <div class="card-footer">
+    <span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43149917/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💞</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Online Sexual Harassment and Objectified Body Consciousness Among Chinese Young Women: The Mediating Role of Self-Compassion.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Exposure to online sexual harassment (OSH) has been consistently associated with a range of adverse psychological out...</p>
+  <div class="card-footer">
+    <span class="tag">伴侶治療</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43149916/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💭</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Wandering Minds, Wandering Hearts: The Real-World Expressions of Extradyadic Sexual Fantasies.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Sexual desire typically diminishes as novelty fades, often manifesting through increased frequency of sexual fantasie...</p>
+  <div class="card-footer">
+    <span class="tag">性慾低落</span><span class="tag">伴侶治療</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43149915/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🚨</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>From Vulnerability to Care: A Qualitative Exploration of Sexual Consent, Drug-Facilitated Sexual Assault, and Prevention Strategies in Chemsex.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Chemsex, defined as the use of substances to maintain and intensify sexual encounters, can have unique complexities a...</p>
+  <div class="card-footer">
+    <span class="tag">性暴力</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43149914/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Persistence Rates of Gender Dysphoria in Spain: A Critical Examination.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Follow-up studies from specialized gender clinics in Canada and the Netherlands have consistently found that the majo...</p>
+  <div class="card-footer">
+    <span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43149913/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💞</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Directed Acyclic Graphs as Methodological Tools to Advance Sex Research.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>There is increasing interest in whether and how sexual activity and sexual satisfaction influence physical and mental...</p>
+  <div class="card-footer">
+    <span class="tag">伴侶治療</span><span class="tag">性健康</span><span class="tag">性滿意度</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43149912/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💞</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>The Role of Self-Expansion in Promoting Sexual and Relationship Quality Through Reduced Relational Boredom.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Couples are often encouraged to spend time together to maintain intimacy, but time alone may not improve relational o...</p>
+  <div class="card-footer">
+    <span class="tag">伴侶治療</span><span class="tag">性滿意度</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43149911/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Sustaining financing for HIV services in Africa: a scoping review.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: HIV services in Africa often have limited financial support, and cuts to international aid have jeopardiz...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43144818/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>The power of youth to sustain HIV services in Africa: a rapid mixed methods analysis.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: HIV disproportionately affects youth aged 10-35 years in Africa, where nearly 70% of people living with H...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43144817/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Sexual and reproductive health screening in an Australian child and youth mental health service: a cluster randomised controlled trial.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: Adolescents with serious mental illness are at increased risk of adverse sexual and reproductive health (...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">身心醫學</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43144688/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Changes in syphilis testing, diagnosis, and clinical stage distribution at a sexual health clinic in Melbourne, Australia before and during the COVID-19 pandemic (2018-2023): an interrupted time series analysis.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: COVID-19 lockdowns in Melbourne, Australia reduced asymptomatic STI testing, while symptomatic STI diagno...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43144687/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏳️‍🌈</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>An Examination of Sexual Behavior and Syndemic Factors Among Pregnant and Parenting Young Sexual Minority and Heterosexual Women.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Young sexual minority women (YSMW) experience sexual and psychosocial health disparities, including unintended pregna...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">LGBTQ+</span><span class="tag">性少數健康</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43143501/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>On Trusting Birdkeepers and Protecting Lions: Parents' Perspectives on Parent-Adolescent Communication About Sexting.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Previous research suggests that parent-adolescent communication positively influences adolescents' sexual decision-ma...</p>
+  <div class="card-footer">
+    <span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43143500/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Sexual AI and Religiosity.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>本篇文獻提供最新研究更新，建議直接閱讀原文摘要與全文以掌握研究設計與臨床意義。</p>
+  <div class="card-footer">
+    <span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43143499/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💞</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>"It Feels Like a Lot is About the Inner Labia" - A Qualitative Study About Young Women's Reflections on Vulvar Beauty Ideals.</h3>
+  <p class="journal-source">Journal of sex & marital therapy</p>
+  <p>The vulva has natural functions and varies in appearance, yet women's perceptions are shaped by societal beauty stand...</p>
+  <div class="card-footer">
+    <span class="tag">伴侶治療</span><span class="tag">色情內容</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43142308/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💞</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>The Relationship Between Childhood Gender Nonconformity, Childhood Maltreatment, and Psychological Distress in a German Outpatient Sample.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Childhood gender nonconformity (CGNC) has been linked to poorer mental health, potentially due to (stigmatization-rel...</p>
+  <div class="card-footer">
+    <span class="tag">伴侶治療</span><span class="tag">LGBTQ+</span><span class="tag">性暴力</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43140005/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>I Exist: A Non-Binary Reflection on Sex and Gender.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>本篇文獻提供最新研究更新，建議直接閱讀原文摘要與全文以掌握研究設計與臨床意義。</p>
+  <div class="card-footer">
+    <span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43137862/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💭</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Narcissism in Romantic Relationships: Exploring the Dynamics of Sociosexuality and Dating Infidelity.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Research has linked narcissism to romantic relationship difficulties, sociosexuality, and infidelity-related attitude...</p>
+  <div class="card-footer">
+    <span class="tag">性慾低落</span><span class="tag">伴侶治療</span><span class="tag">LGBTQ+</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43133098/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Ethical Challenges in Research with Indigenous Communities: A Reply to Malik et al. (2026).</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>本篇文獻提供最新研究更新，建議直接閱讀原文摘要與全文以掌握研究設計與臨床意義。</p>
+  <div class="card-footer">
+    <span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43133097/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Ethical and Reporting Concerns Regarding "Nudity Norms and Breast Arousal: A Cross-Generational Study in Papua" (Stefanczyk et al., 2025).</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>本篇文獻提供最新研究更新，建議直接閱讀原文摘要與全文以掌握研究設計與臨床意義。</p>
+  <div class="card-footer">
+    <span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43133096/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">💞</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Meeting Sexual Needs Across Multiple Relationships: Sexual Ideal Fulfillment in Polyamorous Relationships.</h3>
+  <p class="journal-source">Archives of sexual behavior</p>
+  <p>Most people view sexual satisfaction as crucial to maintaining a relationship, yet many couples report unmet sexual i...</p>
+  <div class="card-footer">
+    <span class="tag">伴侶治療</span><span class="tag">性滿意度</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43133095/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Review of lymphocyte subset ordering habits for the monitoring of patients living with HIV.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: Flow cytometric analysis of lymphocyte subsets for the quantification of CD4 T-lymphocytes is essential i...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43132093/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Multiplex testing at the point-of-care: a scoping review across HIV, sexually transmitted infections and viral hepatitis.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>We conducted a scoping review on point-of-care (POC) multiplex tests for HIV, sexually transmitted infections, hepati...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43125583/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧬</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>A retrospective chart review analysis of anal cytology uptake among transgender women.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: Transgender women, particularly transgender women with HIV, are recognised by the International Anal Neop...</p>
+  <div class="card-footer">
+    <span class="tag">神經內分泌</span><span class="tag">性健康</span><span class="tag">LGBTQ+</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43125582/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🏳️‍🌈</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Migration, settlement, and HIV prevention among gay, bisexual, and queer men in Australia: insights from a qualitative study of men from Latin America, Asia, and the Pacific with recently acquired HIV infection.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: Australia has made progress in reducing new HIV acquisitions among gay, bisexual,&#xa0;and queer (GBQ) men.</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">LGBTQ+</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43125581/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Stigma, material insecurity, and unequal power shaping HIV vulnerability and prevention among female sex professionals in Pointe-Noire, Republic of Congo: a qualitative study.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: Female sex professionals (FSP), which is the preferred local terminology for sex workers, experience HIV ...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43112813/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Supporting neurodiversity-affirming clinical workforces in HIV and sexual health.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>Although neurodiversity-affirming approaches in Australian workplaces are gaining public attention, the experiences a...</p>
+  <div class="card-footer">
+    <span class="tag">性神經科學</span><span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43107682/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🩺</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Concordance of sexual function issues within pregnancy-planning couples not using fertility treatment.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: Sexual dysfunction is prevalent among reproductive-aged adults and may be relevant among couples attempti...</p>
+  <div class="card-footer">
+    <span class="tag">勃起功能障礙</span><span class="tag">女性性功能障礙</span><span class="tag">伴侶治療</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43107681/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">📘</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>A decade without much change: knowledge of sexually transmitted infections, sexual attitudes and sexual behaviors among Chinese college students.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: Despite decades of sex education reform in China, sexually transmitted infections (STIs) remain a growing...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">性教育</span><span class="tag">LGBTQ+</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43107680/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Using public health department notifications to link gay, bisexual, and other men who have sex with men to HIV prevention care: a feasibility pilot study.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: A recent bacterial sexually transmitted infection (STI) diagnosis marks increased HIV risk;&#xa0;yet gay ...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43068690/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Adolescent-responsive sexual and reproductive health services in Asia-Pacific settings: a systematic scoping review.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>In the Asia-Pacific region, adolescents face significant impacts from unintended pregnancy and are disproportionately...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43051282/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🧠</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Many roads lead to Rome: A commentary on "Accounting for genetic heterogeneity in salivary cortisol studies: A path forward for Psychoneuroendocrinology".</h3>
+  <p class="journal-source">Psychoneuroendocrinology</p>
+  <p>本篇文獻提供最新研究更新，建議直接閱讀原文摘要與全文以掌握研究設計與臨床意義。</p>
+  <div class="card-footer">
+    <span class="tag">性神經科學</span><span class="tag">神經內分泌</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43045217/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>The impact of a co-designed PrEP referral directory on PrEP continuation among migrant female sex workers in Kisii County, Kenya.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: In Kenya, female sex workers (FSWs) are disproportionately burdened with HIV compared with the general po...</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43035228/" target="_blank">PubMed →</a>
+  </div>
+</div>
+<div class="news-card">
+  <div class="card-header-row">
+    <span class="emoji-sm">🌍</span>
+    <span class="utility-low utility-sm">低</span>
+  </div>
+  <h3>Acceptability and preferred frequency of syphilis-focused SMS reminders for syphilis testing among men who have sex with men in Melbourne, Australia.</h3>
+  <p class="journal-source">Sexual health</p>
+  <p>BACKGROUND: Regular screening is important for syphilis control.</p>
+  <div class="card-footer">
+    <span class="tag">性健康</span><span class="tag">公共衛生</span>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/43014701/" target="_blank">PubMed →</a>
+  </div>
+</div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+  <span class="topic-name">早洩</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:3%"></div></div>
+  <span class="topic-count">1</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">伴侶治療</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:35%"></div></div>
+  <span class="topic-count">11</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">公共衛生</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+  <span class="topic-count">31</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">LGBTQ+</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:23%"></div></div>
+  <span class="topic-count">7</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">性少數健康</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+  <span class="topic-count">2</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">色情內容</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+  <span class="topic-count">2</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">身心醫學</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+  <span class="topic-count">2</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">性神經科學</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:13%"></div></div>
+  <span class="topic-count">4</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">神經內分泌</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:13%"></div></div>
+  <span class="topic-count">4</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">性慾低落</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+  <span class="topic-count">2</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">性暴力</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:6%"></div></div>
+  <span class="topic-count">2</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">性健康</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:55%"></div></div>
+  <span class="topic-count">17</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">性滿意度</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:10%"></div></div>
+  <span class="topic-count">3</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">勃起功能障礙</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:3%"></div></div>
+  <span class="topic-count">1</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">女性性功能障礙</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:3%"></div></div>
+  <span class="topic-count">1</span>
+</div>
+<div class="topic-row">
+  <span class="topic-name">性教育</span>
+  <div class="topic-bar-bg"><div class="topic-bar" style="width:3%"></div></div>
+  <span class="topic-count">1</span>
+</div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">早洩</span><span class="keyword">伴侶治療</span><span class="keyword">公共衛生</span><span class="keyword">LGBTQ+</span><span class="keyword">性少數健康</span><span class="keyword">色情內容</span><span class="keyword">身心醫學</span><span class="keyword">性神經科學</span><span class="keyword">神經內分泌</span><span class="keyword">性慾低落</span><span class="keyword">性暴力</span><span class="keyword">性健康</span></div></div>
+
+  <div class="links-banner">
+    <a href="https://www.leepsyclinic.com/" class="banner-link" target="_blank">
+      <span class="banner-icon">🏥</span>
+      <span class="banner-name">李政洋身心診所首頁</span>
+      <span class="banner-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="banner-link" target="_blank">
+      <span class="banner-icon">📨</span>
+      <span class="banner-name">訂閱電子報</span>
+      <span class="banner-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed · 分析模型：nvidia/nemotron-3-super-120b-a12b</span>
+    <span><a href="https://github.com/u8901006/sex-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
